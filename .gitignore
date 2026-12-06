@@ -1,51 +1,26 @@
-node_modules/
+node_modules
 server/venv/
-server/.venv/
-.venv/
-venv/
 
 # Claude Code sandbox / preview tooling — local-only, never commit
 .claude/
 client/.claude/
 
-# Next.js build output
+# Next.js build output and env
 client/.next/
-.next/
-out/
+client/.env.local
 
-# Local env files. Keep tracked examples such as client/.env.local.example.
-.env
-.env.*
-!.env.example
-!.env*.example
-
-# OS metadata
+# OS metadata. client/.gitignore only applies inside client/.
 .DS_Store
-.AppleDouble
-.LSOverride
-._*
-Thumbs.db
-ehthumbs.db
-Desktop.ini
 
-# Editors
-.idea/
-.vscode/
-*.swp
-*.swo
-
-# Python bytecode and caches
+# Python caches and virtualenvs. These rules used to live only in
+# client/.gitignore, so they never matched server/.
 __pycache__/
 *.py[cod]
+*.so
 .Python
-*.egg-info/
+venv/
 
-# Local file dumps and logs
-allfiles.txt
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-
-# Keys and certificates
-*.pem
-*.key
+# Saved model weights. The Railway model stays tracked; it was committed
+# directly so the service can build without Git LFS.
+*.h5
+!server/models/cancer_detection_model.h5
