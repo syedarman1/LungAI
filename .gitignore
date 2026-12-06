@@ -8,3 +8,19 @@ client/.claude/
 # Next.js build output and env
 client/.next/
 client/.env.local
+
+# OS metadata. client/.gitignore only applies inside client/.
+.DS_Store
+
+# Python caches and virtualenvs. These rules used to live only in
+# client/.gitignore, so they never matched server/.
+__pycache__/
+*.py[cod]
+*.so
+.Python
+venv/
+
+# Saved model weights. The Railway model stays tracked; it was committed
+# directly so the service can build without Git LFS.
+*.h5
+!server/models/cancer_detection_model.h5
